@@ -68,12 +68,12 @@
   \item \textbf{Mash} --- Searchable memory for coding agents \hfill \textbf{\href{https://getmash.io}{getmash.io}}
   \begin{itemize}
     \item Built a \textbf{Rust CLI} and \textbf{MCP server} that let coding agents retrieve prior conversations across six agent tools on Linux, macOS, and Windows; my own deployment indexes \textbf{4,500+ chats across four machines}.
-    \item Designed an \textbf{agent memory layer} that saves decisions, preferences, and facts with verbatim citations to the source transcript; session hooks capture memory as it is stated and recall it later.
+    \item Designed an \textbf{agent memory layer} that saves decisions, preferences, and facts with verbatim citations to the source transcript; a plugin for all six agents captures memory as it is stated and recalls it in later sessions.
     \item Implemented \textbf{Qdrant filtered HNSW} and BM25 lexical retrieval, \textbf{reciprocal rank fusion}, and \textbf{cross-encoder reranking}; ingested vectors into Qdrant over \textbf{Tonic/gRPC}.
     \item Accelerated embedding and reranking with \textbf{ONNX Runtime} on \textbf{Core ML}, \textbf{DirectML}, and \textbf{CUDA}; on an NVIDIA T4, embedding ran about \textbf{9$\times$ faster} than the CPU and reranking took \textbf{30--130 ms} vs.\ 0.5--2 s.
     \item Built a \textbf{distributed index}: each machine keeps its own \textbf{SQLite} history and replicates it to a shared index over authenticated \textbf{WebSockets} (\textbf{Protobuf}, \textbf{zstd}); replication is replayable and resumes safely after a crash, verified with \textbf{26 bounded TLA+ models}, property-based tests, and fault injection.
-    \item Built a \textbf{Raycast extension} whose live search answers each keystroke in \textbf{under 100 ms} over 400,000 messages.
-    \item Built a web dashboard on an \textbf{Axum} API to browse, search, and export chats, inspect agent memory, and monitor and deploy services across a fleet of machines through \textbf{Ansible}.
+    \item Added \textbf{Mash Insights}: \textbf{DuckDB} SQL over agent history with \textbf{Vega-Lite} charts, \textbf{NMF} topic themes, and \textbf{HDBSCAN} clustering of related chats, with a \textbf{Python SDK}.
+    \item Built a \textbf{Svelte} dashboard on an \textbf{Axum} API, shipped as a signed, self-updating \textbf{Tauri} desktop app; a \textbf{Raycast extension} answers each keystroke in \textbf{under 100 ms} over 400,000 messages.
   \end{itemize}
 \end{itemize}
 
@@ -113,6 +113,7 @@
   \item \textbf{GolangNYC} --- \href{https://jamesko.net/talks/gohawk-golangnyc.pdf}{Gohawk: detect resource leaks and concurrency bugs in Go} \hfill \textit{Nov 2026}
   \item \textbf{cBioPortal Community Call} --- \href{https://www.slideshare.net/slideshow/transitioning-cbioportal-to-clickhouse-deployment-migration-and-future-enhancements/287861740}{Transitioning cBioPortal to ClickHouse} \hfill \textit{May 2026}
   \item \textbf{CDSI Lunch \& Learn} --- \href{https://www.slideshare.net/slideshow/hermes-agent-a-context-enhanced-ai-personal-assistant/287829731}{Hermes Agent: enhancing AI agents with context} \hfill \textit{May 2026}
+  \item \textbf{Mash releases:} 11 tagged releases through \textbf{\href{https://github.com/mashhq/mash/releases}{v0.3.3}}, with a desktop app for macOS, Windows, and Linux, Homebrew and Scoop packages, and an extension in the \textbf{\href{https://www.raycast.com/james_ko/mash}{Raycast Store}}.
   \item \textbf{Upstream fixes:} 13 merged PRs in 11 Go projects from Gohawk findings, including a scheduler data race in \textbf{\href{https://github.com/kubernetes/kubernetes/pull/142429}{Kubernetes}}, an unreaped process in \textbf{\href{https://github.com/moby/moby/pull/53517}{Docker}}, and a lock inversion in \textbf{\href{https://github.com/caddyserver/caddy/pull/7968}{Caddy}}; others in Rancher Fleet, Flipt, Kairos, and DBOS.
 \end{itemize}
 
@@ -132,7 +133,7 @@
 \begin{itemize}
   \item \textbf{Languages:} Rust, Go, Python, TypeScript, Swift, C\#, SQL
   \item \textbf{AI Agents \& Retrieval:} MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking, Qdrant, ONNX Runtime
-  \item \textbf{Systems \& Data:} Tokio/Axum, gRPC/Protobuf, WebSockets, SQLite, ClickHouse, BigQuery, Airflow
+  \item \textbf{Systems \& Data:} Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
   \item \textbf{Infrastructure:} Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS
   \item \textbf{Analysis \& Verification:} SSA-based static analysis, TLA+/PlusCal, property-based testing
 \end{itemize}
