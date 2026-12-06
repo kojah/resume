@@ -70,7 +70,7 @@
     \item Built a \textbf{Rust CLI} and \textbf{MCP server} that let coding agents retrieve prior conversations across six agent tools on Linux, macOS, and Windows; my own deployment indexes \textbf{4,500+ chats across four machines}.
     \item Implemented \textbf{Qdrant filtered HNSW} and BM25 lexical retrieval, \textbf{reciprocal rank fusion}, and \textbf{cross-encoder reranking}; ingested vectors into Qdrant over \textbf{Tonic/gRPC}.
     \item Accelerated embedding and reranking with \textbf{ONNX Runtime} on \textbf{Core ML}, \textbf{DirectML}, and \textbf{CUDA}; on an NVIDIA T4, embedding ran about \textbf{9$\times$ faster} than the CPU and reranking took \textbf{30--130 ms} vs.\ 0.5--2 s.
-    \item Built a \textbf{distributed index}: each machine keeps its own \textbf{SQLite} history and replicates it to a shared index over authenticated \textbf{WebSockets} (\textbf{Protobuf}, \textbf{zstd}); replication is replayable and resumes safely after a crash, verified with \textbf{26 bounded TLA+ models}, property-based tests, and fault injection.
+    \item Centralized multi-machine history in an authenticated \textbf{PostgreSQL} service with rebuildable \textbf{Qdrant} search views; designed \textbf{durable upload queues} and transactional acknowledgements for crash recovery, with ingestion and search consistency checked in \textbf{bounded TLA+ models}.
   \end{itemize}
 \end{itemize}
 
@@ -125,7 +125,7 @@
 \begin{itemize}
   \item \textbf{Languages:} Go, Rust, Python, TypeScript, SQL
   \item \textbf{AI Agents \& Retrieval:} MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking, Qdrant, ONNX Runtime
-  \item \textbf{Systems \& Data:} Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
+  \item \textbf{Systems \& Data:} Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
   \item \textbf{Infrastructure:} Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS
   \item \textbf{Analysis \& Verification:} SSA-based static analysis, TLA+/PlusCal, property-based testing
 \end{itemize}
