@@ -54,6 +54,28 @@
 
 \vspace{2pt}
 
+%--- Experience ---%
+\rsection{Experience}
+
+\begin{itemize}
+  \item \textbf{Bioinformatics Engineer at Memorial Sloan Kettering} \hfill \textit{June 2023 -- present}
+  \begin{itemize}
+    \item Migrated cBioPortal from MySQL to \textbf{ClickHouse} and retired MySQL; developed \textbf{blue-green deployments} to keep the website available during data imports.
+    \item To protect patient privacy and decouple study data from its database representation, designed a \textbf{federated backend} for cBioPortal: a \textbf{Go} proxy that streams NCI Secure Data Enclave studies in parallel batches, so the portal shows them without importing them and patient-level data never leaves NCI.
+    \item Develop in cBioPortal's \textbf{Spring Boot} backend and \textbf{Java} import pipelines: adapted the backend to serve federated studies, fixed ClickHouse JDBC timeouts in the importer, and tested and fixed the pipelines' migration to Spring Boot 4 and Spring Batch 6.
+    \item Manage cBioPortal's \textbf{AWS EKS} clusters: set up \textbf{Karpenter} autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps deployments, and implement dynamic scaling for EC2 and RDS.
+    \item Connect \textbf{Hermes Agent}, a persistent AI assistant, to an MCP server that runs data imports, with Slack, Discord, and Telegram gateways; fallback model routing keeps inference under \textbf{\$0.50 a day}.
+    \item Migrate Cron imports to \textbf{Apache Airflow} in Docker containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing Git LFS usage.
+    \item Engineer \textbf{Google BigQuery} ETL pipelines for the National Cancer Institute, making Cancer Research Data Commons datasets publicly accessible through cBioPortal Datahub.
+  \end{itemize}
+
+  \item \textbf{Software Engineer at Massachusetts General Hospital} \hfill \textit{October 2022 -- June 2023}
+  \\Managed clinical and imaging data ingestion, validation, and anonymization for research studies.
+
+  \item \textbf{Research Intern at Boston Children's Hospital} \hfill \textit{May 2021 -- May 2022}
+  \\Built a \textbf{PyTorch} model to predict neurological biomarkers and evaluated sampling strategies.
+\end{itemize}
+
 %--- Projects ---%
 \rsection{Projects}
 
@@ -74,29 +96,8 @@
   \end{itemize}
 \end{itemize}
 
-%--- Experience ---%
-\rsection{Experience}
-
-\begin{itemize}
-  \item \textbf{Bioinformatics Engineer at Memorial Sloan Kettering} \hfill \textit{June 2023 -- present}
-  \begin{itemize}
-    \item Migrated cBioPortal from MySQL to \textbf{ClickHouse} and retired MySQL; developed \textbf{blue-green deployments} to keep the website available during data imports.
-    \item To protect patient privacy and decouple study data from its database representation, designed a \textbf{federated backend} for cBioPortal: a \textbf{Go} proxy that streams NCI Secure Data Enclave studies in parallel batches, so the portal shows them without importing them and patient-level data never leaves NCI.
-    \item Develop in cBioPortal's \textbf{Spring Boot} backend and \textbf{Java} import pipelines: adapted the backend to serve federated studies, fixed ClickHouse JDBC timeouts in the importer, and tested and fixed the pipelines' migration to Spring Boot 4 and Spring Batch 6.
-    \item Manage cBioPortal's \textbf{AWS EKS} clusters: set up \textbf{Karpenter} autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps deployments, and implement dynamic scaling for EC2 and RDS.
-    \item Connect \textbf{Hermes Agent}, a persistent AI assistant, to an MCP server that runs data imports, with Slack, Discord, and Telegram gateways; fallback model routing keeps inference under \textbf{\$0.50 a day}.
-    \item Migrate Cron imports to \textbf{Apache Airflow} in Docker containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing Git LFS usage.
-    \item Engineer \textbf{Google BigQuery} ETL pipelines for the National Cancer Institute, making Cancer Research Data Commons datasets publicly accessible through cBioPortal Datahub.
-  \end{itemize}
-
-  % Keep the earlier roles with the supporting sections on page 2.
-  \newpage
-  \item \textbf{Software Engineer at Massachusetts General Hospital} \hfill \textit{October 2022 -- June 2023}
-  \\Managed clinical and imaging data ingestion, validation, and anonymization for research studies.
-
-  \item \textbf{Research Intern at Boston Children's Hospital} \hfill \textit{May 2021 -- May 2022}
-  \\Built a \textbf{PyTorch} model to predict neurological biomarkers and evaluated sampling strategies.
-\end{itemize}
+% Page 1 ends here; clear the mark first so page 2 gets no "Projects (continued)" header.
+\InsertMark{resumesection}{}\newpage
 
 %--- Open Source & Talks ---%
 \rsection{Open Source \& Talks}
