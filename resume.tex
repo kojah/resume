@@ -92,12 +92,14 @@
     \item Built a \textbf{Rust} CLI and MCP server that let coding agents retrieve prior conversations across six agent tools on Linux, macOS, and Windows; my own deployment indexes \textbf{4,500+ chats across four machines}.
     \item Implemented hybrid retrieval on \textbf{Qdrant}: filtered HNSW and BM25 fused by reciprocal rank and reranked by a cross-encoder; live word search answers each keystroke in \textbf{under 100 ms} over about 400,000 messages.
     \item Accelerated embedding and reranking with \textbf{ONNX Runtime} on Core ML, DirectML, and CUDA; on an NVIDIA T4, embedding ran about \textbf{9$\times$ faster} than the CPU and reranking took 30--130 ms vs.\ 0.5--2 s.
-    \item Centralized multi-machine history in an authenticated \textbf{PostgreSQL} service with TimescaleDB Hypercore for columnar analytics; durable upload queues and transactional acknowledgements recover from crashes, with consistency checked in \textbf{bounded TLA+ models}.
+    \item Centralized multi-machine history in an authenticated \textbf{PostgreSQL} service with TimescaleDB Hypercore for columnar analytics; durable upload queues and transactional acknowledgements recover from crashes, with consistency checked in \textbf{bounded TLA+ models}.%
+    % Page 1 ends on this line: clear the mark here so page 2 gets no "Projects (continued)" header.
+    \InsertMark{resumesection}{}
   \end{itemize}
 \end{itemize}
 
-% Page 1 ends here; clear the mark first so page 2 gets no "Projects (continued)" header.
-\InsertMark{resumesection}{}\newpage
+% Page 1 ends here.
+\newpage
 
 %--- Open Source & Talks ---%
 \rsection{Open Source \& Talks}
