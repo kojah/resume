@@ -82,6 +82,7 @@
   \begin{itemize}
     \item Migrated cBioPortal from MySQL to \textbf{ClickHouse} and retired MySQL; developed \textbf{blue-green deployments} to keep the website available during data imports.
     \item To protect patient privacy and decouple study data from its database representation, designed a \textbf{federated backend} for cBioPortal: a \textbf{Go} proxy that streams NCI Secure Data Enclave studies in parallel batches, so the portal shows them without importing them and patient-level data never leaves NCI.
+    \item Develop in cBioPortal's \textbf{Spring Boot} backend and \textbf{Java} import pipelines: adapted the backend to serve federated studies, fixed ClickHouse JDBC timeouts in the importer, and tested and fixed the pipelines' migration to Spring Boot 4 and Spring Batch 6.
     \item Manage cBioPortal's \textbf{AWS EKS} clusters: set up \textbf{Karpenter} autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps deployments, and implement dynamic scaling for EC2 and RDS.
     \item Connect \textbf{Hermes Agent}, a persistent AI assistant, to an MCP server that runs data imports, with Slack, Discord, and Telegram gateways; fallback model routing keeps inference under \textbf{\$0.50 a day}.
     \item Migrate Cron imports to \textbf{Apache Airflow} in Docker containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing Git LFS usage.
@@ -121,9 +122,9 @@
 \rsection{Technical Skills}
 
 \begin{itemize}
-  \item \textbf{Languages:} Go, Rust, Python, TypeScript, SQL
+  \item \textbf{Languages:} Go, Java, Rust, Python, TypeScript, SQL
   \item \textbf{AI Agents \& Retrieval:} MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking, Qdrant, ONNX Runtime
-  \item \textbf{Systems \& Data:} Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
+  \item \textbf{Systems \& Data:} Spring Boot, Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
   \item \textbf{Infrastructure:} Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS
   \item \textbf{Analysis \& Verification:} SSA-based static analysis, TLA+/PlusCal, property-based testing
 \end{itemize}
