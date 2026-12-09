@@ -60,7 +60,7 @@
 \begin{itemize}
   \item \textbf{Gohawk} --- Static analyzer for Go concurrency and resource bugs \hfill \textbf{\href{https://gohawk.dev}{gohawk.dev}}
   \begin{itemize}
-    \item Built an \textbf{SSA-based static analyzer} for Go that detects lock-ordering violations, resource leaks, goroutine lifecycle bugs, and cancellation defects; integrated with go vet; \textbf{165 GitHub stars}. Across 500 scanned repositories, \textbf{246 of 248} reviewed findings were real problems.
+    \item Built an \textbf{SSA-based static analyzer} for Go that detects lock-ordering violations, resource leaks, goroutine lifecycle bugs, and cancellation defects; integrated with go vet. Across 500 scanned repositories, \textbf{246 of 248} reviewed findings were real problems.
     \item Analyzed all of Kubernetes (about 1,600 packages) in \textbf{76 seconds} with a custom runner that schedules packages on a topological worklist and never holds the whole program in memory.
     \item Implemented \textbf{compositional function summaries} inspired by Meta's Infer to track resource ownership across helpers and package boundaries.
     \item Fixed bugs Gohawk found through \textbf{13 merged upstream PRs} in 11 Go projects, including a scheduler data race in \href{https://github.com/kubernetes/kubernetes/pull/142429}{Kubernetes}, an unreaped process in \href{https://github.com/moby/moby/pull/53517}{Docker}, and a lock inversion in \href{https://github.com/caddyserver/caddy/pull/7968}{Caddy}.
