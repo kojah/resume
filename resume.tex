@@ -64,7 +64,7 @@
     \item To protect patient privacy and decouple study data from its database representation, designed a \textbf{federated backend} for cBioPortal: a \textbf{Go} proxy that streams NCI Secure Data Enclave studies in parallel batches, so the portal shows them without importing them and patient-level data never leaves NCI.
     \item Develop in cBioPortal's \textbf{Spring Boot} backend and \textbf{Java} import pipelines: adapted the backend to serve federated studies, fixed ClickHouse JDBC timeouts in the importer, and tested and fixed the pipelines' migration to Spring Boot 4 and Spring Batch 6.
     \item Manage cBioPortal's \textbf{AWS EKS} clusters: set up \textbf{Karpenter} autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps deployments, and implement dynamic scaling for EC2 and RDS.
-    \item Connect \textbf{Hermes Agent}, a persistent AI assistant, to an MCP server that runs data imports, with Slack, Discord, and Telegram gateways; fallback model routing keeps inference under \textbf{\$0.50 a day}.
+    \item Connect \textbf{Hermes Agent}, a persistent AI assistant, to an MCP server that runs data imports, with Slack, Discord, and Telegram gateways.
     \item Migrate Cron imports to \textbf{Apache Airflow} in Docker containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing Git LFS usage.
     \item Engineer \textbf{Google BigQuery} ETL pipelines for the National Cancer Institute, making Cancer Research Data Commons datasets publicly accessible through cBioPortal Datahub.
   \end{itemize}
@@ -82,24 +82,25 @@
 \begin{itemize}
   \item \textbf{Gohawk} --- Static analyzer for Go concurrency and resource bugs \hfill \textbf{\href{https://gohawk.dev}{gohawk.dev}}
   \begin{itemize}
-    \item Built an \textbf{SSA-based static analyzer} for Go that detects lock-ordering violations, resource leaks, goroutine lifecycle bugs, and cancellation defects; integrated with go vet. Across 500 scanned repositories, \textbf{246 of 248} reviewed findings were real problems.
+    \item Built an \textbf{SSA-based static analyzer} for Go that detects lock-ordering violations, resource leaks, goroutine lifecycle bugs, and cancellation defects; integrated with go vet.
     \item Analyzed all of Kubernetes (about 1,600 packages) in \textbf{76 seconds} with a custom runner that schedules packages on a topological worklist and never holds the whole program in memory.
     \item Implemented \textbf{compositional function summaries} inspired by Meta's Infer to track resource ownership across helpers and package boundaries.
+    \item Added \textbf{heap modelling} to the SSA analysis, extending the resource-lifetime checks to cases the analyzer previously could not resolve.
     \item Fixed bugs Gohawk found through \textbf{13 merged upstream PRs} in 11 Go projects, including a scheduler data race in \href{https://github.com/kubernetes/kubernetes/pull/142429}{Kubernetes}, an unreaped process in \href{https://github.com/moby/moby/pull/53517}{Docker}, and a lock inversion in \href{https://github.com/caddyserver/caddy/pull/7968}{Caddy}.
   \end{itemize}
-  \item \textbf{Mash} --- Searchable memory for coding agents, with a \href{https://github.com/mashhq/mash/releases}{desktop app} and \href{https://www.raycast.com/james_ko/mash}{Raycast extension} \hfill \textbf{\href{https://getmash.io}{getmash.io}}
+  \item \textbf{Ragabond} --- Searchable memory for coding agents, with a \href{https://github.com/mashhq/mash/releases}{desktop app} and \href{https://www.raycast.com/james_ko/mash}{Raycast extension} \hfill \textbf{\href{https://getmash.io}{getmash.io}}
   \begin{itemize}
+    \item Designed a \textbf{graph-based agent harness} in \textbf{Python} on \textbf{LangGraph} that runs multi-agent engineering orgs --- Architect, Designer, Builder, and Executive agents coordinated through deterministic approval gates, with \textbf{Claude Agent SDK} and \textbf{Codex SDK} workers behind a provider-agnostic interface --- and used it to carry out Ragabond's rename and redesign and to run simulated software and game-studio orgs end to end.
     \item Built a \textbf{Rust} CLI and MCP server that let coding agents retrieve prior conversations across six agent tools on Linux, macOS, and Windows; my own deployment indexes \textbf{4,500+ chats across four machines}.
     \item Implemented hybrid retrieval on \textbf{Qdrant}: filtered HNSW and BM25 fused by reciprocal rank and reranked by a cross-encoder; live word search answers each keystroke in \textbf{under 100 ms} over about 400,000 messages.
     \item Accelerated embedding and reranking with \textbf{ONNX Runtime} on Core ML, DirectML, and CUDA; on an NVIDIA T4, embedding ran about \textbf{9$\times$ faster} than the CPU and reranking took 30--130 ms vs.\ 0.5--2 s.
-    \item Centralized multi-machine history in an authenticated \textbf{PostgreSQL} service with TimescaleDB Hypercore for columnar analytics; durable upload queues and transactional acknowledgements recover from crashes, with consistency checked in \textbf{bounded TLA+ models}.%
+    \item Centralized multi-machine history in an authenticated \textbf{PostgreSQL} service; durable upload queues and transactional acknowledgements recover from crashes, with consistency checked in \textbf{bounded TLA+ models}.%
+    \item Added an \textbf{Insights} layer that reflects on agent usage, including a monthly review whose citations are verified against the source chats.
     % Page 1 ends on this line: clear the mark here so page 2 gets no "Projects (continued)" header.
     \InsertMark{resumesection}{}
   \end{itemize}
 \end{itemize}
 
-% Page 1 ends here.
-\newpage
 
 %--- Talks ---%
 \rsection{Talks}
@@ -125,8 +126,8 @@
 
 \begin{itemize}
   \item \textbf{Languages:} Go, Java, Rust, Python, TypeScript, SQL
-  \item \textbf{AI Agents \& Retrieval:} MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking, Qdrant, ONNX Runtime
-  \item \textbf{Systems \& Data:} Spring Boot, Tokio/Axum, Tauri, gRPC/Protobuf, WebSockets, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
+  \item \textbf{AI Agents \& Retrieval:} LangGraph graph-based agent harnesses, multi-agent orchestration, MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking
+  \item \textbf{Systems \& Data:} Spring Boot, Tokio/Axum, gRPC/Protobuf, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
   \item \textbf{Infrastructure:} Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS
   \item \textbf{Analysis \& Verification:} SSA-based static analysis, TLA+/PlusCal, property-based testing
 \end{itemize}
