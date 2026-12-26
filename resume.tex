@@ -90,7 +90,7 @@
   \end{itemize}
   \item \textbf{Ragabond} --- Searchable memory for coding agents, with a \href{https://github.com/mashhq/mash/releases}{desktop app} and \href{https://www.raycast.com/james_ko/mash}{Raycast extension} \hfill \textbf{\href{https://getmash.io}{getmash.io}}
   \begin{itemize}
-    \item Designed a \textbf{graph-based agent harness} in \textbf{Python} on \textbf{LangGraph} that runs multi-agent engineering orgs --- Architect, Designer, Builder, and Executive agents coordinated through deterministic approval gates, with \textbf{Claude Agent SDK} and \textbf{Codex SDK} workers behind a provider-agnostic interface --- and used it to carry out Ragabond's rename and redesign and to run simulated software and game-studio orgs end to end.
+    \item Designed a \textbf{self-improving graph-based agent harness} in \textbf{Python} on \textbf{LangGraph} that runs multi-agent engineering orgs --- Architect, Designer, Builder, and Executive agents coordinated through deterministic approval gates, with \textbf{Claude Agent SDK} and \textbf{Codex SDK} workers behind a provider-agnostic interface --- including \textbf{agent swarms} that build in parallel seam-bounded lanes, \textbf{Langfuse} tracing across every run, and a review loop that turns retrospectives into harness improvements; used it to carry out Ragabond's rename and redesign and to run simulated software and game-studio orgs end to end.
     \item Built a \textbf{Rust} CLI and MCP server that let coding agents retrieve prior conversations across six agent tools on Linux, macOS, and Windows; my own deployment indexes \textbf{4,500+ chats across four machines}.
     \item Implemented hybrid retrieval on \textbf{Qdrant}: filtered HNSW and BM25 fused by reciprocal rank and reranked by a cross-encoder; live word search answers each keystroke in \textbf{under 100 ms} over about 400,000 messages.
     \item Accelerated embedding and reranking with \textbf{ONNX Runtime} on Core ML, DirectML, and CUDA; on an NVIDIA T4, embedding ran about \textbf{9$\times$ faster} than the CPU and reranking took 30--130 ms vs.\ 0.5--2 s.
@@ -126,7 +126,7 @@
 
 \begin{itemize}
   \item \textbf{Languages:} Go, Java, Rust, Python, TypeScript, SQL
-  \item \textbf{AI Agents \& Retrieval:} LangGraph graph-based agent harnesses, multi-agent orchestration, MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking
+  \item \textbf{AI Agents \& Retrieval:} LangGraph graph-based agent harnesses, multi-agent orchestration, agent swarms, Langfuse observability, MCP servers, LLM integration, semantic embeddings, hybrid retrieval, cross-encoder reranking
   \item \textbf{Systems \& Data:} Spring Boot, Tokio/Axum, gRPC/Protobuf, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow
   \item \textbf{Infrastructure:} Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS
   \item \textbf{Analysis \& Verification:} SSA-based static analysis, TLA+/PlusCal, property-based testing
